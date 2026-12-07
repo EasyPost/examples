@@ -12,9 +12,8 @@ namespace EasyPostExamples
         {
             var client = new EasyPost.Client(new EasyPost.ClientConfiguration("EASYPOST_API_KEY"));
 
-            EasyPost.Parameters.CarrierAccount.Create parameters = new()
+            EasyPost.Parameters.CarrierAccount.Create parameters = new("DhlEcsAccount")
             {
-                Type = "DhlEcsAccount",
                 Description = "CA Location DHL eCommerce Solutions Account",
                 Credentials = new()
                 {
