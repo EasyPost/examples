@@ -12,7 +12,7 @@ namespace EasyPostExamples
         {
             var client = new EasyPost.Client(new EasyPost.ClientConfiguration("EASYPOST_API_KEY"));
 
-            // Or use the shipment returned by Create a Shipment
+            // Use the following, or the shipment returned by Create a Shipment
             EasyPost.Parameters.Shipment.Create shipmentParameters = new()
             {
                 ToAddress = new EasyPost.Parameters.Address.Create
@@ -31,7 +31,6 @@ namespace EasyPostExamples
 
             EasyPost.Models.API.Shipment shipment = await client.Shipment.Create(shipmentParameters);
 
-            // Create already returns rates, so buy from that response without a retrieve
             EasyPost.Models.API.Rate rate = shipment.LowestRate();
 
             EasyPost.Parameters.Shipment.Buy parameters = new(rate)

@@ -7,7 +7,7 @@ const client = new EasyPostClient('EASYPOST_API_KEY');
     shipments: [{ id: 'shp_...' }, { id: 'shp_...' }],
   });
 
-  // or create with full shipment details so the batch can be bought
+  // or create with full shipment details
 
   batch = await client.Batch.create({
     shipments: [

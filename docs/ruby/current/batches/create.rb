@@ -11,7 +11,7 @@ batch = client.batch.create(
 
 puts batch
 
-# or create with full shipment details so the batch can be bought
+# or create with full shipment details
 
 batch = client.batch.create(
   shipments: [

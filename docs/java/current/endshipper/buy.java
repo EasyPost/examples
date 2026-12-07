@@ -10,7 +10,7 @@ public class Buy {
     public static void main(String[] args) throws EasyPostException {
         EasyPostClient client = new EasyPostClient("EASYPOST_API_KEY");
 
-        // Or use the shipment returned by Create a Shipment
+        // Use the following, or the shipment returned by Create a Shipment
         HashMap<String, Object> toAddress = new HashMap<String, Object>();
         toAddress.put("id", "adr_...");
 
@@ -27,7 +27,6 @@ public class Buy {
 
         Shipment shipment = client.shipment.create(shipmentParams);
 
-        // Create already returns rates, so buy from that response without a retrieve
         HashMap<String, Object> params = new HashMap<String, Object>();
         params.put("rate", shipment.lowestRate());
         params.put("end_shipper_id", "es_...");

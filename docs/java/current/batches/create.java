@@ -25,7 +25,7 @@ public class Create {
 
         Batch batch = client.batch.create(params);
 
-        // or create with full shipment details so the batch can be bought
+        // or create with full shipment details
 
         shipmentsList = new ArrayList<HashMap<String, Object>>();
         shipmentMap = new HashMap<String, Object>();

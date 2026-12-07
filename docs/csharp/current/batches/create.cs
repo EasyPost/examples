@@ -24,7 +24,7 @@ namespace EasyPostExamples
 
             EasyPost.Models.API.Batch batch = await client.Batch.Create(parameters);
 
-            // or create with full shipment details so the batch can be bought
+            // or create with full shipment details
 
             EasyPost.Parameters.Shipment.Create shipmentParameters = new()
             {
