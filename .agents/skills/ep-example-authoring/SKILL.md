@@ -86,6 +86,12 @@ Keep snippets:
 - Use open-source/non-PII sample data.
 - Prefer fixture-aligned values when possible.
 
+## Comment Rules
+
+- Add only comments that are truly necessary, such as a short label between two variants of a call (for example `# or create by using IDs`).
+- Each comment must read clearly where it sits: write "Use the following, or ...", never a dangling "Or ..." before the first option.
+- Usage guidance, such as when to call something or what state to wait for, belongs in the related docs section, not in code comments.
+
 ## Language-Specific Precedent Notes
 
 Use existing files in each language's `current` directory as direct style precedent.
@@ -164,3 +170,4 @@ find docs/responses -maxdepth 2 -type f | head
 - Introducing language-specific style drift not already present in that language's `current` precedent.
 - Changing historical version directories when the change should be only in `current`.
 - Adding tooling comments such as `# shellcheck disable=SC2016` in snippet files.
+- Adding comments that aren't necessary, or comments with usage guidance that belongs in the related docs section.
