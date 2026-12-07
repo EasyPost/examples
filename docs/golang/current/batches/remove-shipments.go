@@ -9,7 +9,7 @@ import (
 func removeShipments() {
 	client := easypost.New("EASYPOST_API_KEY")
 
-	shipment, _ := client.GetShipment("shp_...")
+	shipment := &easypost.Shipment{ID: "shp_..."}
 
 	batch, _ := client.RemoveShipmentsFromBatch("batch_...", shipment)
 

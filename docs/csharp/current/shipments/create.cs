@@ -56,9 +56,9 @@ namespace EasyPostExamples
 
             // Create a shipment using existing addresses and parcel
 
-            EasyPost.Models.API.Address toAddress = await client.Address.Retrieve("adr_...");
-            EasyPost.Models.API.Address fromAddress = await client.Address.Retrieve("adr_...");
-            EasyPost.Models.API.Parcel parcel = await client.Parcel.Retrieve("prcl_...");
+            EasyPost.Parameters.Address.Create toAddress = new() { Id = "adr_..." };
+            EasyPost.Parameters.Address.Create fromAddress = new() { Id = "adr_..." };
+            EasyPost.Parameters.Parcel.Create parcel = new() { Id = "prcl_..." };
 
             parameters = new()
             {
@@ -74,7 +74,7 @@ namespace EasyPostExamples
 
             shipment = await client.Shipment.Create(parameters);
 
-            Console.WriteLine(JsonConvert.SerializeObject(shipmentWithIds, Formatting.Indented));
+            Console.WriteLine(JsonConvert.SerializeObject(shipment, Formatting.Indented));
         }
     }
 }

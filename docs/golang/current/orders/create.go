@@ -9,8 +9,8 @@ import (
 func create() {
 	client := easypost.New("EASYPOST_API_KEY")
 
-	toAddress, _ := client.GetAddress("adr_...")
-	fromAddress, _ := client.GetAddress("adr_...")
+	toAddress := &easypost.Address{ID: "adr_..."}
+	fromAddress := &easypost.Address{ID: "adr_..."}
 	firstShipment := &easypost.Shipment{
 		Parcel: &easypost.Parcel{
 			Weight: 10.2,
