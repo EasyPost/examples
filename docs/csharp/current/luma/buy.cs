@@ -12,14 +12,14 @@ namespace EasyPostExamples
         {
             var client = new EasyPost.Client(new EasyPost.ClientConfiguration("EASYPOST_API_KEY"));
 
-            EasyPost.Models.API.Shipment shipment = await client.Shipment.Retrieve("shp_...");
+            EasyPost.Parameters.Luma.Buy parameters = new()
+            {
+                RulesetName = "ruleset_...",
+                PlannedShipDate = "2025-07-18",
+                DeliverByDate = "2025-07-20",
+            };
 
-            shipment = await client.Shipment.BuyLuma(
-                "shp_...",
-                rulesetName: "ruleset_...",
-                plannedShipDate: "2025-07-18",
-                deliverByDate: "2025-07-20"
-            );
+            EasyPost.Models.API.Shipment shipment = await client.Shipment.BuyLuma("shp_...", parameters);
 
             Console.WriteLine(JsonConvert.SerializeObject(shipment, Formatting.Indented));
         }

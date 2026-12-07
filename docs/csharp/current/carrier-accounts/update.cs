@@ -21,7 +21,10 @@ namespace EasyPostExamples
                 },
             };
 
-            EasyPost.Models.API.carrierAccount = await client.CarrierAccount.Update("ca_...", parameters);
+            EasyPost.Models.API.CarrierAccount carrierAccount = await client.CarrierAccount.Update(
+                "ca_...",
+                parameters
+            );
 
             Console.WriteLine(JsonConvert.SerializeObject(carrierAccount, Formatting.Indented));
         }

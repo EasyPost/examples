@@ -37,7 +37,7 @@ Once installed, run an example like you would any other script or tool for that 
 
 When creating or updating examples, follow these baseline rules:
 
-1. Keep snippets minimally viable and focused: import the library, create a client, perform one clear API call, and print/log the result.
+1. Keep snippets minimally viable and focused: import the library, create a client, perform one clear API call, and print/log the result. When that call needs an earlier response, such as buying a shipment, chain from the create response in the same snippet.
 2. Preserve cross-language and cross-version consistency. Use existing `docs/<language>/current` snippets as precedent and keep endpoint/action naming aligned with curl.
 3. Use fixture-aligned, open-source sample data only. Do not include real-person or real-business PII.
 4. Examples should run as-is with no edits other than replacing placeholder API keys and object IDs.

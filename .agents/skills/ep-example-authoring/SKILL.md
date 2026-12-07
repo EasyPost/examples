@@ -76,6 +76,7 @@ Keep snippets:
 - Small and focused.
 - Prefer inline single-use literal values in API call params instead of temporary variables when readability is still clear.
 - Free of unrelated setup, abstractions, or control flow.
+- Free of retrieves for objects the snippet just created or only needs by ID: use the create response, or pass an ID-only reference (for example `{"id": "shp_..."}`).
 - Consistent with existing naming and call style in that language.
 
 ## Placeholder Rules
@@ -84,6 +85,12 @@ Keep snippets:
 - Use object ID placeholders by prefix plus ellipsis, e.g. `adr_...`, `shp_...`, `sf_...`, `ca_...`.
 - Use open-source/non-PII sample data.
 - Prefer fixture-aligned values when possible.
+
+## Comment Rules
+
+- Add only comments that are truly necessary, such as a short label between two variants of a call (for example `# or create by using IDs`).
+- Each comment must read clearly where it sits: write "Use the following, or ...", never a dangling "Or ..." before the first option.
+- Usage guidance, such as when to call something or what state to wait for, belongs in the related docs section, not in code comments.
 
 ## Language-Specific Precedent Notes
 
@@ -159,6 +166,8 @@ find docs/responses -maxdepth 2 -type f | head
 
 - Adding extra helper frameworks or architecture in simple snippets.
 - Introducing unnecessary temporary variables for one-off values in minimal examples.
+- Retrieving an object the snippet just created, or retrieving only to get an ID that's already a placeholder.
 - Introducing language-specific style drift not already present in that language's `current` precedent.
 - Changing historical version directories when the change should be only in `current`.
 - Adding tooling comments such as `# shellcheck disable=SC2016` in snippet files.
+- Adding comments that aren't necessary, or comments with usage guidance that belongs in the related docs section.

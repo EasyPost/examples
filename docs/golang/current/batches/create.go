@@ -9,9 +9,30 @@ import (
 func create() {
 	client := easypost.New("EASYPOST_API_KEY")
 
-	shipment, _ := client.GetShipment("shp_...")
+	shipment := &easypost.Shipment{ID: "shp_..."}
 
 	batch, _ := client.CreateBatch(shipment)
+
+	fmt.Println(batch)
+
+	// or create with full shipment details
+
+	batch, _ = client.CreateBatch(
+		&easypost.Shipment{
+			FromAddress: &easypost.Address{
+				ID: "adr_...",
+			},
+			ToAddress: &easypost.Address{
+				ID: "adr_...",
+			},
+			Parcel: &easypost.Parcel{
+				ID: "prcl_...",
+			},
+			Service:           "GroundAdvantage",
+			Carrier:           "USPS",
+			CarrierAccountIDs: []string{"ca_..."},
+		},
+	)
 
 	fmt.Println(batch)
 }

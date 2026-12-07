@@ -2,7 +2,6 @@ package shipments;
 
 import com.easypost.exception.EasyPostException;
 import com.easypost.model.ScanForm;
-import com.easypost.model.Shipment;
 import com.easypost.service.EasyPostClient;
 
 import java.util.ArrayList;
@@ -13,15 +12,16 @@ public class Create {
     public static void main(String[] args) throws EasyPostException {
         EasyPostClient client = new EasyPostClient("EASYPOST_API_KEY");
 
-        Shipment shipment = client.shipment.retrieve("shp_...");
+        HashMap<String, Object> shipment = new HashMap<String, Object>();
+        shipment.put("id", "shp_...");
 
-        List<Shipment> shipments = new ArrayList<Shipment>();
+        List<HashMap<String, Object>> shipments = new ArrayList<HashMap<String, Object>>();
         shipments.add(shipment);
 
         HashMap<String, Object> params = new HashMap<String, Object>();
         params.put("shipments", shipments);
 
-        ScanForm scanForm = client.scanform.create(params);
+        ScanForm scanForm = client.scanForm.create(params);
 
         System.out.println(scanForm);
     }

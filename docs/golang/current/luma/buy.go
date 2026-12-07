@@ -9,16 +9,15 @@ import (
 func buy() {
 	client := easypost.New("EASYPOST_API_KEY")
 
-	shipment, _ := client.GetShipment("shp_...")
 	lumaRequest := &easypost.LumaRequest{
-		Shipment:        easypost.Shipment{ID: shipment.ID},
+		Shipment:        easypost.Shipment{ID: "shp_..."},
 		RulesetName:     "ruleset_...",
 		PlannedShipDate: "2025-07-21",
 		DeliverByDate:   "2025-07-25",
 		PersistLabel:    false,
 	}
 
-	shipment, _ = client.BuyLumaShipment(shipment.ID, lumaRequest)
+	shipment, _ := client.BuyLumaShipment("shp_...", lumaRequest)
 
 	fmt.Println(shipment)
 }

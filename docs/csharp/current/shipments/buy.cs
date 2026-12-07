@@ -12,15 +12,35 @@ namespace EasyPostExamples
         {
             var client = new EasyPost.Client(new EasyPost.ClientConfiguration("EASYPOST_API_KEY"));
 
-            EasyPost.Models.API.Shipment retrievedShipment = await client.Shipment.Retrieve("shp_...");
+            // Use the following, or the shipment returned by Create a Shipment
+            EasyPost.Parameters.Shipment.Create shipmentParameters = new()
+            {
+                ToAddress = new EasyPost.Parameters.Address.Create
+                {
+                    Id = "adr_..."
+                },
+                FromAddress = new EasyPost.Parameters.Address.Create
+                {
+                    Id = "adr_..."
+                },
+                Parcel = new EasyPost.Parameters.Parcel.Create
+                {
+                    Id = "prcl_..."
+                }
+            };
 
-            EasyPost.Models.API.Rate rate = retrievedShipment.LowestRate();
+            EasyPost.Models.API.Shipment shipment = await client.Shipment.Create(shipmentParameters);
 
-            EasyPost.Parameters.Shipment.Buy parameters = new(rate);
+            EasyPost.Models.API.Rate rate = shipment.LowestRate();
 
-            EasyPost.Models.API.Shipment shipment = await client.Shipment.Buy(retrievedShipment.Id, parameters);
+            EasyPost.Parameters.Shipment.Buy parameters = new(rate)
+            {
+                InsuranceValue = "249.99",
+            };
 
-            Console.WriteLine(JsonConvert.SerializeObject(shipment, Formatting.Indented));
+            EasyPost.Models.API.Shipment boughtShipment = await client.Shipment.Buy(shipment.Id, parameters);
+
+            Console.WriteLine(JsonConvert.SerializeObject(boughtShipment, Formatting.Indented));
         }
     }
 }

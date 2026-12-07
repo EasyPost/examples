@@ -12,7 +12,7 @@ namespace EasyPostExamples
         {
             var client = new EasyPost.Client(new EasyPost.ClientConfiguration("EASYPOST_API_KEY"));
 
-            EasyPost.Models.API.Shipment shipment = await client.Shipment.Retrieve("shp_...");
+            EasyPost.Models.API.Shipment shipment = new() { Id = "shp_..." };
 
             EasyPost.Parameters.Pickup.Create parameters = new()
             {
@@ -34,7 +34,7 @@ namespace EasyPostExamples
                 IsAccountAddress = false,
                 CarrierAccounts = new List<EasyPost.Models.API.CarrierAccount>
                 {
-                    new CarrierAccount
+                    new EasyPost.Models.API.CarrierAccount
                     {
                         Id = "ca_..."
                     }

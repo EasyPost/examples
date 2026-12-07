@@ -12,11 +12,11 @@ namespace EasyPostExamples
         {
             var client = new EasyPost.Client(new EasyPost.ClientConfiguration("EASYPOST_API_KEY"));
 
-            EasyPost.Models.API.Shipment shipment = await client.Shipment.Retrieve("shp_...");
+            EasyPost.Models.API.Shipment shipment = new() { Id = "shp_..." };
 
             EasyPost.Parameters.Batch.AddShipments parameters = new()
             {
-                Shipments = new List<Models.API.Shipment> { shipment },
+                Shipments = new List<EasyPost.Models.API.Shipment> { shipment },
             };
 
             EasyPost.Models.API.Batch batch = await client.Batch.AddShipments("batch_...", parameters);

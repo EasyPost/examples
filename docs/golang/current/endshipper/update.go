@@ -9,7 +9,7 @@ import (
 func update() {
 	client := easypost.New("EASYPOST_API_KEY")
 
-	endShipper, _ := client.GetEndShipper("es_...")
+	endShipper := &easypost.Address{ID: "es_..."}
 
 	endShipper.Name = "NEW NAME"
 	endShipper.Company = "BAZ"

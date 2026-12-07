@@ -2,7 +2,12 @@ import easypost
 
 client = easypost.EasyPostClient("EASYPOST_API_KEY")
 
-shipment = client.shipment.retrieve("shp_...")
+# Use the following, or the shipment returned by Create a Shipment
+shipment = client.shipment.create(
+    to_address={"id": "adr_..."},
+    from_address={"id": "adr_..."},
+    parcel={"id": "prcl_..."},
+)
 
 bought_shipment = client.shipment.buy(
     shipment.id,
