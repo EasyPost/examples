@@ -9,7 +9,22 @@ import (
 func buy() {
 	client := easypost.New("EASYPOST_API_KEY")
 
-	shipment, _ := client.GetShipment("shp_...")
+	// Or use the shipment returned by Create a Shipment
+	shipment, _ := client.CreateShipment(
+		&easypost.Shipment{
+			ToAddress: &easypost.Address{
+				ID: "adr_...",
+			},
+			FromAddress: &easypost.Address{
+				ID: "adr_...",
+			},
+			Parcel: &easypost.Parcel{
+				ID: "prcl_...",
+			},
+		},
+	)
+
+	// Create already returns rates, so buy from that response without a retrieve
 	rate, _ := client.LowestShipmentRate(shipment)
 
 	shipment, _ = client.BuyShipmentWithEndShipper(shipment.ID, &rate, "0", "es_...")

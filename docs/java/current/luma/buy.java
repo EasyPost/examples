@@ -15,7 +15,7 @@ public class BuyLuma {
         params.put("planned_ship_date", "2025-07-18");
         params.put("deliver_by_date", "2025-07-20");
 
-        Shipment shipment = client.shipment.luma("shp_...", params);
+        Shipment shipment = client.shipment.buyLuma("shp_...", params);
 
         System.out.println(shipment);
     }

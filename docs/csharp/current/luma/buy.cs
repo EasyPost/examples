@@ -12,9 +12,7 @@ namespace EasyPostExamples
         {
             var client = new EasyPost.Client(new EasyPost.ClientConfiguration("EASYPOST_API_KEY"));
 
-            EasyPost.Models.API.Shipment shipment = await client.Shipment.Retrieve("shp_...");
-
-            shipment = await client.Shipment.BuyLuma(
+            EasyPost.Models.API.Shipment shipment = await client.Shipment.BuyLuma(
                 "shp_...",
                 rulesetName: "ruleset_...",
                 plannedShipDate: "2025-07-18",

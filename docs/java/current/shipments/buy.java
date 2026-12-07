@@ -10,14 +10,30 @@ public class Buy {
     public static void main(String[] args) throws EasyPostException {
         EasyPostClient client = new EasyPostClient("EASYPOST_API_KEY");
 
-        Shipment retrievedShipment = client.shipment.retrieve("shp_...");
+        // Or use the shipment returned by Create a Shipment
+        HashMap<String, Object> toAddress = new HashMap<String, Object>();
+        toAddress.put("id", "adr_...");
 
+        HashMap<String, Object> fromAddress = new HashMap<String, Object>();
+        fromAddress.put("id", "adr_...");
+
+        HashMap<String, Object> parcel = new HashMap<String, Object>();
+        parcel.put("id", "prcl_...");
+
+        HashMap<String, Object> shipmentParams = new HashMap<String, Object>();
+        shipmentParams.put("to_address", toAddress);
+        shipmentParams.put("from_address", fromAddress);
+        shipmentParams.put("parcel", parcel);
+
+        Shipment shipment = client.shipment.create(shipmentParams);
+
+        // Create already returns rates, so buy from that response without a retrieve
         HashMap<String, Object> params = new HashMap<String, Object>();
-        params.put("rate", retrievedShipment.lowestRate());
+        params.put("rate", shipment.lowestRate());
         params.put("insurance", "249.99");
 
-        Shipment shipment = client.shipment.buy(retrievedShipment.getId(), params);
+        Shipment boughtShipment = client.shipment.buy(shipment.getId(), params);
 
-        System.out.println(shipment);
+        System.out.println(boughtShipment);
     }
 }

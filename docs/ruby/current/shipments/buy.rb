@@ -2,12 +2,18 @@ require 'easypost'
 
 client = EasyPost::Client.new(api_key: 'EASYPOST_API_KEY')
 
-retrieved_shipment = client.shipment.retrieve
-
-shipment = client.shipment.buy(
-  retrieved_shipment.id,
-  rate: retrieved_shipment.lowest_rate,
-  insurance: '244.99',
+# Or use the shipment returned by Create a Shipment
+shipment = client.shipment.create(
+  to_address: { id: 'adr_...' },
+  from_address: { id: 'adr_...' },
+  parcel: { id: 'prcl_...' },
 )
 
-puts shipment
+# Create already returns rates, so buy from that response without a retrieve
+bought_shipment = client.shipment.buy(
+  shipment.id,
+  rate: shipment.lowest_rate,
+  insurance: '249.99',
+)
+
+puts bought_shipment
