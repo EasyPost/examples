@@ -34,7 +34,7 @@ namespace EasyPostExamples
                 IsAccountAddress = false,
                 CarrierAccounts = new List<EasyPost.Models.API.CarrierAccount>
                 {
-                    new CarrierAccount
+                    new EasyPost.Models.API.CarrierAccount
                     {
                         Id = "ca_..."
                     }
