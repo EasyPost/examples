@@ -15,7 +15,7 @@ const client = new EasyPostClient('EASYPOST_API_KEY');
         from_address: { id: 'adr_...' },
         to_address: { id: 'adr_...' },
         parcel: { id: 'prcl_...' },
-        service: 'First',
+        service: 'GroundAdvantage',
         carrier: 'USPS',
         carrier_accounts: ['ca_...'],
       },

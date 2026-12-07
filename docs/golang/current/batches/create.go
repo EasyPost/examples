@@ -28,7 +28,7 @@ func create() {
 			Parcel: &easypost.Parcel{
 				ID: "prcl_...",
 			},
-			Service:           "First",
+			Service:           "GroundAdvantage",
 			Carrier:           "USPS",
 			CarrierAccountIDs: []string{"ca_..."},
 		},

@@ -21,7 +21,7 @@ public class Create {
 
         HashMap<String, Object> params = new HashMap<String, Object>();
 
-        params.put("shipment", shipmentsList);
+        params.put("shipments", shipmentsList);
 
         Batch batch = client.batch.create(params);
 
@@ -42,7 +42,7 @@ public class Create {
         parcel.put("id", "prcl_...");
         shipmentMap.put("parcel", parcel);
 
-        shipmentMap.put("service", "First");
+        shipmentMap.put("service", "GroundAdvantage");
         shipmentMap.put("carrier", "USPS");
 
         String[] carrierAccounts = { "ca_..." };
@@ -51,7 +51,7 @@ public class Create {
         shipmentsList.add(shipmentMap);
 
         params = new HashMap<String, Object>();
-        params.put("shipment", shipmentsList);
+        params.put("shipments", shipmentsList);
 
         batch = client.batch.create(params);
 

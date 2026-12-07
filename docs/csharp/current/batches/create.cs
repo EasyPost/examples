@@ -40,7 +40,7 @@ namespace EasyPostExamples
                 {
                     Id = "prcl_..."
                 },
-                Service = "First",
+                Service = "GroundAdvantage",
                 Carrier = "USPS",
                 CarrierAccountIds = new List<string> { "ca_..." }
             };
