@@ -9,4 +9,19 @@ batch = client.batch.create(
     ],
 )
 
+# or create with full shipment details so the batch can be bought
+
+batch = client.batch.create(
+    shipments=[
+        {
+            "from_address": {"id": "adr_..."},
+            "to_address": {"id": "adr_..."},
+            "parcel": {"id": "prcl_..."},
+            "service": "First",
+            "carrier": "USPS",
+            "carrier_accounts": ["ca_..."],
+        },
+    ],
+)
+
 print(batch)

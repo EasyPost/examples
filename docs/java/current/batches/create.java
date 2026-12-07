@@ -25,6 +25,36 @@ public class Create {
 
         Batch batch = client.batch.create(params);
 
+        // or create with full shipment details so the batch can be bought
+
+        shipmentsList = new ArrayList<HashMap<String, Object>>();
+        shipmentMap = new HashMap<String, Object>();
+
+        HashMap<String, Object> fromAddress = new HashMap<String, Object>();
+        fromAddress.put("id", "adr_...");
+        shipmentMap.put("from_address", fromAddress);
+
+        HashMap<String, Object> toAddress = new HashMap<String, Object>();
+        toAddress.put("id", "adr_...");
+        shipmentMap.put("to_address", toAddress);
+
+        HashMap<String, Object> parcel = new HashMap<String, Object>();
+        parcel.put("id", "prcl_...");
+        shipmentMap.put("parcel", parcel);
+
+        shipmentMap.put("service", "First");
+        shipmentMap.put("carrier", "USPS");
+
+        String[] carrierAccounts = { "ca_..." };
+        shipmentMap.put("carrier_accounts", carrierAccounts);
+
+        shipmentsList.add(shipmentMap);
+
+        params = new HashMap<String, Object>();
+        params.put("shipment", shipmentsList);
+
+        batch = client.batch.create(params);
+
         System.out.println(batch);
     }
 }

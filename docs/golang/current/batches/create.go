@@ -14,4 +14,25 @@ func create() {
 	batch, _ := client.CreateBatch(shipment)
 
 	fmt.Println(batch)
+
+	// or create with full shipment details so the batch can be bought
+
+	batch, _ = client.CreateBatch(
+		&easypost.Shipment{
+			FromAddress: &easypost.Address{
+				ID: "adr_...",
+			},
+			ToAddress: &easypost.Address{
+				ID: "adr_...",
+			},
+			Parcel: &easypost.Parcel{
+				ID: "prcl_...",
+			},
+			Service:           "First",
+			Carrier:           "USPS",
+			CarrierAccountIDs: []string{"ca_..."},
+		},
+	)
+
+	fmt.Println(batch)
 }
